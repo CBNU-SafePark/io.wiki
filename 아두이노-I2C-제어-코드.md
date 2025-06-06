@@ -2,7 +2,7 @@
 #include <Wire.h>
 
 // LED 핀 번호 배열
-const uint8_t ledPins[] = {3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+const uint8_t ledPins[] = {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 const uint8_t ledCount = sizeof(ledPins) / sizeof(ledPins[0]);
 
 void setup() {
@@ -53,5 +53,6 @@ void receiveEvent(int howMany) {
 
   digitalWrite(ledPins[ledIndex], onOff ? HIGH : LOW);
 }
+
 
 ```
