@@ -1,4 +1,4 @@
-```C
+```c
 #include <Wire.h>
 
 const uint8_t ledPins[] = {3, 4, 5, 6, 7, 8, 9, 10, 11, 12};  // LED 연결 핀
@@ -24,26 +24,22 @@ void loop() {
 
 // Raspberry Pi에서 데이터 수신 이벤트
 void receiveEvent(int howMany) {
-  if (howMany < 2) {
-    // 데이터가 부족하면 무시
-    return;
+  while (Wire.available() >= 2) {
+    uint8_t ledIndex = Wire.read();
+    uint8_t onOff = Wire.read();
+
+    if (ledIndex >= ledCount) {
+      Serial.print("Invalid LED index: ");
+      Serial.println(ledIndex);
+      continue;  // 다음 데이터 확인
+    }
+
+    Serial.print("LED ");
+    Serial.print(ledIndex);
+    Serial.print(" -> ");
+    Serial.println(onOff ? "ON" : "OFF");
+
+    digitalWrite(ledPins[ledIndex], onOff ? HIGH : LOW);
   }
-
-  uint8_t ledIndex = Wire.read();
-  uint8_t onOff = Wire.read();
-
-  if (ledIndex >= ledCount) {
-    Serial.print("Invalid LED index: ");
-    Serial.println(ledIndex);
-    return;
-  }
-
-  Serial.print("LED ");
-  Serial.print(ledIndex);
-  Serial.print(" -> ");
-  Serial.println(onOff ? "ON" : "OFF");
-
-  digitalWrite(ledPins[ledIndex], onOff ? HIGH : LOW);
 }
-
 ```
